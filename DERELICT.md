@@ -89,14 +89,14 @@ SCREEN OFF still darkens it. The golden renders only
 gain entries for the new presets; no Felucca sound changed.
 
 ## Build
-The JieLi toolchain only runs on Linux x86-64. The `docker/` folder next to this repository has an image with
-the toolchain and the three AC79 SDK files:
+The JieLi toolchain only runs on Linux x86-64. [docker/Dockerfile](docker/Dockerfile) makes an image with the
+toolchain and the three AC79 SDK files it needs (all downloaded from their public sources):
 
 ```
-docker build -t mwave-fm1 ../docker
+docker build -t mwave-fm1 docker
 docker run --rm -v "$PWD":/work mwave-fm1 python3 tools/build.py      # build/derelict.fwsc
 docker run --rm -v "$PWD":/work mwave-fm1 sh tests/run_tests.sh       # host tests
 ```
 
-To install, use `python3 tools/fm1_install.py build/derelict.fwsc` or any Web-MIDI installer that takes a `.fwsc`.
-Back up your projects first.
+To install, see [Install](README.md#install). Back up your device first with
+[tools/fm1_backup.py](tools/fm1_backup.py).

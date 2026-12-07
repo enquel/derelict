@@ -1,42 +1,63 @@
-# Felucca
+# DERELICT
+
+*small mandi machine*
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
 
-> Felucca is not actively maintained. I'm now developing [Fune](https://github.com/hugelton/Fune).
+Dark ambient, sci-fi, brutalist firmware for the **M-VAVE FM-1**.
+Based on [Felucca](https://github.com/hugelton/Felucca) 1.8.4 by Leo Kuroshita (Hügelton Instruments).
 
-Felucca is open-source custom synthesizer firmware for the **M-VAVE FM-1**.
+![DERELICT: the title screen and the idle scene](docs/derelict-hero.png)
 
-The FM-1 is the only supported hardware target. This project does not provide, maintain, or accept requests for ports to other devices or software platforms.
+## What you get
+
+- **33 dark sounds** across every engine: drones, pads, signals, metal and industrial drums
+  (HULL DRONE, SUB HUM, ASH CLOUD, DEEP FREEZE, HULL RING, GEIGER, BUNKER KIT and more).
+- **4 slow patterns** in C Phrygian: DRIFT, ABYSS, SIGNAL, BUNKER.
+- **A scene ready at power-on.** Press PLAY: sub hum, ash cloud, hull ring and bunker drums at 76 BPM, with long
+  delay and reverb.
+- **4 brutalist colour themes**: SLAB (concrete and sodium orange), VOID, SODIUM, RUST.
+- **A new title screen** and an **idle scene** that appears after 90 seconds without touching the panel.
+  Press anything to get back.
+
+Everything else is Felucca's: the engines, sequencer, editor protocol and project format. Felucca and DERELICT
+open each other's projects. Full details: [DERELICT.md](DERELICT.md).
+
+![The four colour themes](docs/derelict-palettes.png)
 
 ## Install
 
-**Stable release: 1.8.4.** Connect your FM-1 by USB and use the [web installer](https://hugelton.github.io/Felucca/) in Chrome or Edge. The installer offers a way back to the official V15 or V16 firmware. Back up your projects and presets before changing firmware.
+1. **Download** `derelict-v0.1.fwsc` from the [latest release](https://github.com/enquel/derelict/releases/latest).
+2. **Install Python 3**, then the MIDI library: `pip install mido python-rtmidi`
+3. **Get the two tools:** [download this repository](https://github.com/enquel/derelict/archive/refs/heads/derelict.zip)
+   and unzip it. Put the `.fwsc` file in the unzipped folder.
+4. **Connect the FM-1 by USB** and run, in that folder:
+   ```
+   python tools/fm1_backup.py my-backup.json
+   python tools/fm1_install.py derelict-v0.1.fwsc
+   ```
+   The first line saves your music, presets, samples and settings to `my-backup.json`.
+   The Felucca web editor's *Restore backup* can load it.
 
-**Newer FM-1 flash.** Some newer FM-1 units use UC25HQ80 flash (JEDEC ID `0xB36014`). 1.8.2 and later recognise it. On such a unit, 1.8.1 and earlier cannot start an update; see the [1.8.2 release notes](https://github.com/hugelton/Felucca/releases/tag/v1.8.2) for the way back through the official V15.
+On the first start, DERELICT switches to its colours and its scene. Your last song is kept in the first empty
+project slot (the screen says SONG KEPT IN A, B, C or D).
 
-## Project resources
+**Going back:** install a Felucca package with the same tool, or use Felucca's
+[web installer](https://hugelton.github.io/Felucca/), which also offers the official firmware.
 
-- [Web installer](https://hugelton.github.io/Felucca/)
-- [Web editor](https://hugelton.github.io/Felucca/webapp/editor/) ([source](https://github.com/hugelton/Felucca-WebApp))
-- [Try it in your browser](https://hugelton.github.io/Felucca/webapp/try/): a demo of the firmware, no FM-1 needed
-- [Manual and release notes](https://github.com/hugelton/Felucca/wiki/Home)
-- [Building from source](BUILDING.md)
-- [Issue tracker](https://github.com/hugelton/Felucca/issues)
+## Build from source
 
-The firmware uses [Felucca-Engines](https://github.com/hugelton/Felucca-Engines) (MIT) for its built-in sound engines and [felucca-bsp](https://github.com/hugelton/felucca-bsp) (MPL-2.0) for the FM-1 hardware layer. Neither repository implies support for Felucca on other hardware.
-
-## Development and support
-
-Felucca focuses on the FM-1. Third-party modifications and ports are independent projects and are not tested or supported here. Contributions are considered at the maintainer's discretion; no development schedule or ongoing support is promised.
-
-Earlier ports to other platforms (a desktop with SDL2, a libretro core, PortMaster, the M5Stack CoreS3) are kept for research on the [research/platforms](https://github.com/hugelton/Felucca/tree/research/platforms) branch. They come with no guarantee or support; fork the repository to use them.
-
-Felucca is developed with the assistance of AI coding agents (code, tests, documentation, translation, maintenance). Design, features, sounds and direction are the maintainer's or the community's; no generative AI is used for music, icons or artwork. See [On AI-Assisted Development and Responsibility](https://github.com/hugelton/Felucca/discussions/166).
+The toolchain runs on Linux x86-64, so the build uses Docker
+([docker/Dockerfile](docker/Dockerfile)). See [DERELICT.md](DERELICT.md#build). Felucca's own build notes:
+[BUILDING.md](BUILDING.md).
 
 ## Credits and licence
 
-Felucca is free software under [GPL-3.0-only](LICENSE); the Hügelton Sample Pack is CC0 1.0. The engines and hardware layer retain their own licences. See [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md).
+DERELICT is free software under [GPL-3.0-only](LICENSE), like Felucca. Felucca's original README, with its
+notes on support and AI-assisted development, is kept as [FELUCCA.md](FELUCCA.md). The engines and hardware layer
+keep their own licences: see [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md).
 
-M-VAVE and FM-1 are trademarks of their respective owners. Felucca is not affiliated with, endorsed by or supported by M-VAVE.
-
-Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
+Felucca: Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments.
+DERELICT is an independent fork, not made or supported by Hügelton Instruments.
+M-VAVE and FM-1 are trademarks of their respective owners. Neither Felucca nor DERELICT is affiliated with,
+endorsed by or supported by M-VAVE.
