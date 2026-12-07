@@ -42,6 +42,11 @@ static void uplay(track_t *t, uint32_t e, uint32_t pi, uint32_t base, uint32_t w
     uint32_t i;
     if (e == ENGI_DRUM)                          /* (DRUM had one preset until 1.5.6 (#216): the 1.4 hashes play DRUM KIT */
         pi = 0;                                  /* at every pi; the new kits' presets are not engine-memory cases) */
+    {   /* DERELICT appends presets: the 1.4 hashes wrap pi over Felucca's own counts (engines.c ENGINES order) */
+        static const uint8_t FEL_N[16] = {12, 0, 6, 5, 0, 4, 5, 5, 4, 9, 4, 4, 8, 0, 0, 0};
+        if (e < 16u && FEL_N[e])
+            pi %= FEL_N[e];
+    }
     host_preset_req(t, e, pi);                   /* eng_req: the audio side switches (voice.c engine_block) */
     urun(wait_ms);
     for (i = 0; i < 4u; i++)

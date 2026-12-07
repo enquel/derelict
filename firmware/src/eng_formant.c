@@ -216,6 +216,9 @@ static const preset_t FORMANT_PRESETS[] = {
     {"VOX LEAD", {32, 0, 0, 2, 90, 8, 72, 0}, {6, 70, 105, 55}, 0, 1, FX(0, 20, 45, 40), PAT(4)},
     {"WOW BASS", {95, 0, 68, 0, 100, 0, 80, 0}, {0, 70, 70, 30}, 0, 1, FX(10, 0, 10, 10), PAT(8)},
     {"WHISPER", {0, 95, 88, 3, 50, 120, 50, 0}, {50, 90, 110, 90}, 0, 0, FX(0, 40, 30, 70), PAT(5)},
+    /* DERELICT: dark ambient, appended (stores hold preset numbers: append only) */
+    {"CATHEDRAL", {0, 20, 100, -5, 30, 40, 90, 10}, {110, 100, 120, 120}, 0, 0, FX(0, 60, 20, 125), PAT(14)},
+    {"GHOST VOX", {64, 110, 120, 0, 20, 110, 80, 50}, {100, 100, 110, 120}, 0, 0, FX(0, 50, 50, 120), PAT(16)},
 };
 
 static const engine_t ENG_FORMANT = {

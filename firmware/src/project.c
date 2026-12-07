@@ -1445,6 +1445,46 @@ static int autosave_boot(int allowed)
     return rc;
 }
 
+#if DERELICT_SCENE
+/* DERELICT (felucca.c): its first clean start on a device, once. Felucca's saved settings and last music would
+ * otherwise hide it, so the palette becomes SLAB and the dark power-on scene (engines.c TRK_DEF, params.c GP) stays
+ * instead of the autosave. The last music is kept: copied into the first empty project slot (A..D, "SONG KEPT IN x");
+ * with none empty it stays the autosave until the music changes. Later starts are Felucca's (autosave_boot).
+ * The mark: favourites byte factory[ENGI_DRUM][31] (DRUM presets 248..255, which do not exist: favorites.c fav_bit,
+ * editor_preferences.c ED_FAV_GET stop at npresets; Felucca keeps the byte as saved) */
+#define DERELICT_MARK 0xD3u
+static int derelict_boot(int allowed)
+{
+#if FELUCCA_FLASH && defined(FELUCCA_FAVORITES)
+    uint8_t *mark = &favorites.factory[ENGI_DRUM][31];
+    if (flash_ok && allowed && *mark != DERELICT_MARK) {
+        uint32_t k = 0;
+        int n;
+        while (k < 4u && project_used(k))                /* (uses proj_scratch: before the autosave is read) */
+            k++;
+        proj_wire_gen++;
+        n = st_load(OBJ_AUTOSAVE, &proj_wire, sizeof proj_wire);
+        if (k < 4u && n > 0 && proj_import(&proj_scratch, &proj_wire, n)) {
+            proj_bound(&proj_scratch);
+            proj_wire_gen++;
+            if (proj_pack(&proj_wire, &proj_scratch) && !st_save(OBJ_PROJECT0 + k, &proj_wire, sizeof proj_wire)) {
+                static char msg[] = "SONG KEPT IN A";
+                memcpy(&proj_slot[k], &proj_wire, sizeof proj_wire);
+                msg[sizeof msg - 2u] = (char)('A' + k);
+                ui_message(msg);
+            }
+        }
+        *mark = DERELICT_MARK;
+        settings.palette = UI_DEFAULT_INDEX;
+        palette_apply();
+        settings_save();
+        return autosave_boot(0);                         /* the scene is the music now: nothing written until it changes */
+    }
+#endif
+    return autosave_boot(allowed);
+}
+#endif
+
 #if FELUCCA_FLASH
 _Static_assert(sizeof(project_store_t) <= ST_PAYLOAD_MAX, "project does not fit one flash sector");
 _Static_assert(sizeof(persist_t) <= ST_PAYLOAD_MAX, "settings do not fit one flash sector");

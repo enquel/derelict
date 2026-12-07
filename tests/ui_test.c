@@ -439,7 +439,7 @@ static int test_sound_loads(void)
                  preset_pat_hint() == 12 && ui.ppick == 12 && str_eq(PATTERNS[12].name, "ARP"));
     t->p[P_AMODE] = 2;
     before = *t;
-    for (i = 0; i < 6u; i++)                      /* several loads, into the next engine */
+    for (i = t->preset; i < ENGINES[0]->npresets; i++)   /* several loads, into the next engine (DERELICT: past its 17) */
         turn(EN_PRESET, 1);
     bad += check("browsing on, into another engine: the steps still untouched", t->eng_req != before.eng_req &&
                  !memcmp(t->step, before.step, sizeof t->step) && t->p[P_AMODE] == 2);
@@ -1616,6 +1616,11 @@ static int test_display_preferences(void)
                  settings.palette == 7 && (turn(EN_K1, 1), settings.palette == 8u) && T_BG == 0u &&
                  str_eq(UI_PALETTES[8].name, "NIGHT") && (turn(EN_K1, 1), settings.palette == UI_BW_INDEX) &&
                  str_eq(UI_PALETTES[UI_BW_INDEX].name, "MONO") && T_BG == 0u && T_TEXT == 0xFFFFu &&
+                 /* DERELICT: SLAB VOID SODIUM RUST after MONO */
+                 (turn(EN_K1, 1), str_eq(UI_PALETTES[settings.palette].name, "SLAB")) &&
+                 (turn(EN_K1, 1), str_eq(UI_PALETTES[settings.palette].name, "VOID")) &&
+                 (turn(EN_K1, 1), str_eq(UI_PALETTES[settings.palette].name, "SODIUM")) &&
+                 (turn(EN_K1, 1), str_eq(UI_PALETTES[settings.palette].name, "RUST")) &&
                  (turn(EN_K1, 1), settings.palette == UI_GREY_INDEX) && str_eq(UI_PALETTES[UI_GREY_INDEX].name, "GREY"));
     settings.lowcut = 2;
     ui.menu_sel = MI_LOWCUT;

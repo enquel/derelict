@@ -38,8 +38,14 @@
 #ifndef FELUCCA_UART
 #define FELUCCA_UART 1           /* TRS MIDI IN on UART1 / PH8 */
 #endif
+/* DERELICT_SCENE (1, the default): DERELICT's power-on state: the four parts (engines.c TRK_DEF), the dark globals
+ * (params.c GP) and the SLAB palette (panel.c). 0: Felucca's, so Felucca's host tests keep their fixtures
+ * (tests/run_tests.sh builds with 0; tests/derelict_test.c checks the scene with 1) */
+#ifndef DERELICT_SCENE
+#define DERELICT_SCENE 1
+#endif
 #ifndef FELUCCA_ID
-#define FELUCCA_ID "FM-1_900"    /* package identity (build.py: the .fwsc marker string) */
+#define FELUCCA_ID "FM-1_2049"   /* package identity (build.py: the .fwsc marker string) */
 #endif
 #ifndef FELUCCA_CPU2
 #define FELUCCA_CPU2 1           /* 1 (1.6.1): the second core is built in and renders some parts when MENU > SYSTEM >
@@ -54,7 +60,7 @@
 #define FM1_CRASH_CTX_N 1u         /* chip/fm1_irq.h: the registers of the last crash only (80 B of .noinit; four would
                                     * not fit beside the project slots) */
 #ifndef FELUCCA_VERSION
-#define FELUCCA_VERSION "v1.8.4" /* shown in the menu, the console and the editor; build.py --release X.Y */
+#define FELUCCA_VERSION "v0.1-F1.8.4" /* shown in the menu, the console and the editor; build.py --release X.Y */
 #endif
 #if FELUCCA_OTA && !FELUCCA_FLASH
 #error "FELUCCA_OTA needs FELUCCA_FLASH"

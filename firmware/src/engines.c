@@ -195,11 +195,25 @@ static const struct {
      * now that the arpeggiator is the track's and a preset no longer switches it on */
     {"ARP", {48, 51, 55, 60, 63, 67, 72, 75, 48, 51, 55, 60, 63, 67, 72, 75},       /* 13 */
      {1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0}},
+    /* DERELICT: dark ambient lines (C phrygian: the flat second is the dread) */
+    {"DRIFT", {48, 0, 0, 0, 0, 0, 0, 0, 51, 0, 0, 0, 49, 0, 0, 0},                 /* 14 long held cluster */
+     {0, T_, T_, T_, T_, T_, T_, T_, 0, T_, T_, T_, 0, T_, T_, 0}},
+    {"ABYSS", {36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0},                  /* 15 sub, one bar */
+     {1, T_, T_, T_, T_, T_, T_, T_, T_, T_, T_, 0, 0, T_, T_, 0}},
+    {"SIGNAL", {79, 0, 0, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 84, 0, 0},                /* 16 far-off pings */
+     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0}},
+    {"BUNKER", {36, 0, 0, 0, 0, 0, 42, 0, 38, 0, 0, 36, 0, 0, 46, 0},              /* 17 slow industrial (DRUM) */
+     {1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0}},
 };
 #undef T_
 #define NPATTERNS (sizeof PATTERNS / sizeof PATTERNS[0])
 
 /* the parts at power-on (engine, preset, PATTERNS[n - 1] in the sequencer, 0 = empty: all are): bass, pad, lead, drums */
-static const uint8_t TRK_DEF[NPART][3] = {{0, 4, 0}, {ENGI_FM6, 4, 0}, {3, 0, 0}, {ENGI_DRUM, 0, 0}}; /* ANALOG ACID,
-                                                                       * FM6 PAD (was DIGITAL PAD), LOFI PULSE LD, DRUM KIT */
+/* DERELICT: a scene ready for PLAY: ANALOG SUB HUM on ABYSS, GRAIN ASH CLOUD on DRIFT, PHYS HULL RING on SIGNAL,
+ * DRUM BUNKER KIT on BUNKER (Felucca: ANALOG ACID, FM6 PAD, LOFI PULSE LD, DRUM KIT, empty sequencers) */
+#if DERELICT_SCENE
+static const uint8_t TRK_DEF[NPART][3] = {{0, 13, 15}, {8, 4, 14}, {ENGI_PHYS, 9, 16}, {ENGI_DRUM, 4, 17}};
+#else
+static const uint8_t TRK_DEF[NPART][3] = {{0, 4, 0}, {ENGI_FM6, 4, 0}, {3, 0, 0}, {ENGI_DRUM, 0, 0}};
+#endif
 static uint32_t trk_def_engine(uint32_t i) { return TRK_DEF[i % NPART][0]; }

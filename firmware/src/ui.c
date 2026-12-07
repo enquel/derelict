@@ -259,7 +259,10 @@ static const uint8_t SCR_CODE[5] = {0, 2, 1, 4, 7};    /* the stored byte of NEV
 static const uint8_t SCR_DEC[8] = {0, 2, 1, 0, 3, 0, 0, 4};   /* .. and back (3: 1.1.5's NEVER; 5, 6 unknown) */
 #define SCR_EAT_MS 300u
 static const uint8_t SCR_MIN[5] = {0, 5, 15, 30, 60};  /* NEVER, minutes */
-enum { SCR_ON, SCR_OFF, SCR_WAKE, SCR_SLPOUT, SCR_SHOW };
+enum { SCR_ON, SCR_OFF, SCR_WAKE, SCR_SLPOUT, SCR_SHOW, SCR_SAVER };
+/* DERELICT (felucca.c): SCR_SAVER, its filler (ui_draw.c derelict_art.c derelict_saver) over the page after SAVER_MS
+ * with no panel input. Woken as the dark screen (the gesture swallowed), but at once: the page drawn the next frame */
+#define SAVER_MS 90000u
 static struct {
     uint8_t st;                  /* SCR_*: SCR_WAKE asked, SCR_SLPOUT sent, SCR_SHOW the frame that redraws */
     uint8_t eat;                 /* the wake gesture: panel input swallowed (ui_input) */
@@ -280,6 +283,10 @@ static void scr_wake(void)
 {
     if (scrn.st == SCR_OFF)
         scrn.st = SCR_WAKE;
+    else if (scrn.st == SCR_SAVER) {
+        scrn.st = SCR_SHOW;
+        ui.force = 1;
+    }
     scrn.eat = 1;
 }
 static void scr_wake_now(void)                         /* main.c: the crash screen, UPDATE, UBOOT */
@@ -304,6 +311,10 @@ static int scr_input(uint32_t pressed, uint32_t notes)
         scrn.idle = fm1_ms;
         if (scrn.st == SCR_OFF)
             scrn.st = SCR_WAKE;
+        else if (scrn.st == SCR_SAVER) {
+            scrn.st = SCR_SHOW;
+            ui.force = 1;
+        }
     }
     if (scrn.st == SCR_ON && !scrn.eat)
         return 0;
@@ -326,11 +337,27 @@ static int scr_frame(void)
     uint32_t lim = SCR_MIN[scr_get()] * 60000u;
     if (ui.confirm || ui.uboot || seq_counting()) {    /* (never dark under these) */
         scrn.idle = fm1_ms;
-        if (scrn.st == SCR_OFF)
+        if (scrn.st == SCR_OFF || scrn.st == SCR_SAVER)
             scr_wake();
     }
     switch (scrn.st) {
+#if DERELICT_SCENE
+    case SCR_SAVER:
+        if (!lim || (int32_t)(fm1_ms - scrn.idle) < (int32_t)lim)
+            return 0;                                  /* (ui_draw: the filler's frame) */
+        /* fall through: SCREEN OFF's time, dark */
+#endif
     case SCR_ON:
+#if DERELICT_SCENE
+        if (scrn.st == SCR_ON && (int32_t)(fm1_ms - scrn.idle) >= (int32_t)SAVER_MS &&
+            (!lim || (int32_t)(fm1_ms - scrn.idle) < (int32_t)lim) && !ui.menu) {
+            scrn.st = SCR_SAVER;
+            scrn.eat = 1;
+            kb_asleep = 1;
+            ui.force = 1;
+            return 0;
+        }
+#endif
         if (!lim || (int32_t)(fm1_ms - scrn.idle) < (int32_t)lim)   /* (signed: robust to a wrap) */
             return 1;
         lcd_power(0);

@@ -1,0 +1,6 @@
+{
+  "what": "Dark ambient, sci-fi, brutalist firmware built on Felucca. It adds concrete, void, sodium and rust palettes, 33 drone, pad, signal and industrial presets across every engine, Phrygian drift patterns, and a scene that plays at boot: sub hum, ash cloud, hull ring and bunker drums.",
+  "kinds": ["synth"],
+  "image": "docs/derelict-card.png",
+  "color": "#FF7A18"
+}

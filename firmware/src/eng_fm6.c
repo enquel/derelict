@@ -435,6 +435,10 @@ static const preset_t FM6_PRESETS[] = {
     {"MARIMBA", {0, 0, 0, 0, 0, 0, 0, 5}, {0, 0, 127, 0}, 0, 0, FX(0, 0, 25, 40), PAT(3)},
     {"ORGAN", {0, 0, 0, 0, 0, 0, 0, 6}, {0, 0, 127, 0}, 0, 0, FX(10, 40, 0, 30), PAT(6)},
     {"PLUCK", {0, 0, 0, 0, 0, 0, 0, 7}, {0, 0, 127, 0}, 0, 0, FX(0, 20, 35, 30), PAT(13)},
+    /* DERELICT: dark ambient, appended (stores hold preset numbers: append only) */
+    {"VOID BELL", {0, 3, 20, 5, 0, 0, 40, 1}, {0, 0, 127, 0}, 0, 0, FX(0, 20, 60, 120), PAT(16)},
+    {"IRON PAD", {0, 5, 30, -3, 20, 0, 60, 4}, {0, 0, 127, 0}, 0, 0, FX(10, 50, 30, 120), PAT(14)},
+    {"SONAR", {0, 0, -30, 7, 0, 0, 10, 5}, {0, 0, 127, 0}, 0, 0, FX(0, 0, 80, 120), PAT(16)},
 };
 
 static const engine_t ENG_FM6 = {

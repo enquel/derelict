@@ -233,6 +233,11 @@ static const preset_t PHYS_PRESETS[] = {
     /* SYMP: {MODEL, CHRD, BRIT, DAMP, SYMP, ACC, BUZZ, EXC} */
     {"DRONE STRING", {PM_SYMP, 127, 80, 88, 64, 100, 92, 0}, {0, 100, 127, 90}, 0, 0, FX(0, 10, 20, 50), PAT(3)},
     {"HARP", {PM_SYMP, 8, 62, 74, 60, 90, 0, 0}, {0, 100, 127, 80}, 0, 0, FX(0, 20, 20, 60), PAT(3)},
+    /* DERELICT: dark ambient, appended (stores hold preset numbers: append only) */
+    {"HULL RING", {PM_MODAL, 110, 50, 120, 30, 100, 0, 10}, {0, 100, 127, 120}, 0, 0, FX(0, 20, 50, 115), PAT(16)},
+    {"BOWED STEEL", {PM_MODAL, 80, 40, 120, 60, 70, 120, 0}, {90, 100, 127, 120}, 0, 0, FX(0, 50, 30, 120), PAT(14)},
+    {"DEAD WIRES", {PM_SYMP, 70, 50, 110, 100, 90, 60, 20}, {0, 100, 127, 120}, 0, 0, FX(0, 30, 40, 120), PAT(14)},
+    {"PIPE KNOCK", {PM_MEMB, 20, 30, 70, 20, 100, 60, 40}, {0, 100, 127, 90}, 0, 0, FX(0, 0, 40, 100), PAT(17)},
 };
 
 static const engine_t ENG_PHYS = {

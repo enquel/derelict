@@ -195,17 +195,24 @@ static const param_desc_t *ins_desc(int32_t type, uint32_t k)
     return &INS_DESC[type < 5 ? 0 : type == 5 ? 1 : 2][k];   /* (IT_SOFT .. IT_FUZZ, IT_CRUSH, the swept ones) */
 }
 
+/* DERELICT: power-on globals for dark ambient: BPM 76, delay 1/8D with long dark repeats, a big damped hall
+ * (DERELICT_SCENE 0: Felucca's) */
+#if DERELICT_SCENE
+#define DV(derelict, felucca) (derelict)
+#else
+#define DV(derelict, felucca) (felucca)
+#endif
 static const param_desc_t GP[G_COUNT] = {
-    [G_BPM] = PD("BPM", F_BPM, 40, 240, 120),
+    [G_BPM] = PD("BPM", F_BPM, 40, 240, DV(76, 120)),
     [G_SWING] = PD("SWG", F_PCT, 0, 100, 0),
     [G_CLOCK] = PE("CLK", N_CLOCK, 0),
     [G_TUNE] = PD("TUNE", F_INT, -50, 50, 0),     /* cents; edited on MENU > AUDIO TUNE (1.2: menu_items.c MI_TUNE) */
-    [G_DTIME] = PE("TIME", N_DTIME, 1),
-    [G_DFDBK] = PD("FDBK", F_PCT, 0, 120, 60),
-    [G_DCOLOR] = PD("COLR", F_PCT, 0, 127, 70),
+    [G_DTIME] = PE("TIME", N_DTIME, DV(10, 1)),
+    [G_DFDBK] = PD("FDBK", F_PCT, 0, 120, DV(78, 60)),
+    [G_DCOLOR] = PD("COLR", F_PCT, 0, 127, DV(48, 70)),
     [G_DMIX] = PD("MIX", F_PCT, 0, 127, 90),
-    [G_RSIZE] = PD("SIZE", F_PCT, 0, 127, 90),
-    [G_RDAMP] = PD("DAMP", F_PCT, 0, 127, 60),
+    [G_RSIZE] = PD("SIZE", F_PCT, 0, 127, DV(118, 90)),
+    [G_RDAMP] = PD("DAMP", F_PCT, 0, 127, DV(82, 60)),
     [G_CRATE] = PD("CRT", F_LFOHZ, 0, 127, 40),
     [G_CDEPTH] = PD("CDP", F_PCT, 0, 127, 60),
     /* G_MIDI, G_SYNC, G_INFO: the old SYSTEM page's (gone in 1.2), on no page: MIDI's value was never read (its card
