@@ -27,6 +27,12 @@ open each other's projects. Full details: [DERELICT.md](DERELICT.md).
 
 ## Install
 
+**Easiest:** connect the FM-1 by USB and open the
+[DERELICT web installer](https://enquel.github.io/derelict/) in Chrome or Edge. Press *Install*.
+It also has a way back to the official firmware, which saves a full backup first.
+
+**Or with Python** (the same package, from a terminal):
+
 1. **Download** `derelict-v0.1.fwsc` from the [latest release](https://github.com/enquel/derelict/releases/latest).
 2. **Install Python 3**, then the MIDI library: `pip install mido python-rtmidi`
 3. **Get the two tools:** [download this repository](https://github.com/enquel/derelict/archive/refs/heads/derelict.zip)

@@ -100,3 +100,14 @@ docker run --rm -v "$PWD":/work mwave-fm1 sh tests/run_tests.sh       # host tes
 
 To install, see [Install](README.md#install). Back up your device first with
 [tools/fm1_backup.py](tools/fm1_backup.py).
+
+## Web installer
+[enquel.github.io/derelict](https://enquel.github.io/derelict/) is Felucca's installer and editor with DERELICT's
+name and package (branch `gh-pages`). [web/make_site.py](web/make_site.py) makes it from a build; it accepts only
+FM-1_2049 packages with the Felucca loader:
+
+```
+python web/make_site.py build/derelict.fwsc 0.1 SITE_DIR      # then commit SITE_DIR to gh-pages
+```
+
+The device still answers the editor as `FELUCCA <version>`, so Felucca's editor and backups work unchanged.
